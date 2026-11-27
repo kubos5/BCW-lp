@@ -53,19 +53,18 @@ Si possono aggiornare più piattaforme insieme (`node tools/version.mjs android 
 
 Lo script cambia, su entrambe le pagine:
 
-- l'avviso "Novità" in cima alla pagina principale e il suo link alla release (`releases/tag/v…`)
+- l'avviso "Novità" in cima alla pagina principale
 - le etichette di versione delle piattaforme (sezione Scarica) e dei repository (supporto)
-- la domanda "Quando arriva su App Store?"
 - il riquadro "Novità di BCW …" del supporto e il suo link
 - i nomi dei file d'esempio nel supporto: `BCW_v….ipa`, `BCW_v…_APPSTORE.ipa`, `BCW-….apk`
 
-I pulsanti di download non vanno toccati: puntano a `releases/latest` e scaricano sempre l'ultima versione.
+I pulsanti di download non vanno toccati: quelli dell'App Store puntano alla pagina di BCW (`apps.apple.com/…/id6835258008`) e gli altri a `releases/latest`, quindi portano sempre all'ultima versione.
 
 Ogni testo con una versione è marcato con `data-version="ios"`, `"android"` o `"web"`: lo script cambia il numero dentro quell'elemento, che deve contenere solo testo (niente altri tag). Per aggiungere una versione in un punto nuovo basta marcarlo così. Le frasi storiche, come "Dalla versione 4.0 i compiti…", non sono marcate e restano com'erano.
 
 ### 2. Da controllare a mano
 
-- **Testo delle novità.** Nel supporto, la riga sotto "Novità di BCW …" descrive cosa porta la versione. Nella pagina principale, l'avviso in cima dice "arriva su App Store": va cambiato se la novità è un'altra.
+- **Testo delle novità.** Nel supporto, la riga sotto "Novità di BCW …" descrive cosa porta la versione. Nella pagina principale, l'avviso in cima dice "BCW … è su App Store" e porta all'App Store: con una versione che porta novità vanno cambiati testo e link (per esempio alla release su GitHub).
 - **Funzioni nuove o cambiate.** Vanno aggiunte o corrette:
   - nella pagina principale: riquadri della sezione Funzioni, nastro delle funzioni sotto l'hero, Attività in diretta, Temi, domande;
   - nelle risposte del supporto (istruzioni, nomi dei menu, requisiti come "iOS 26 o successivi").
@@ -73,9 +72,6 @@ Ogni testo con una versione è marcato con `data-version="ios"`, `"android"` o `
 - **Screenshot.** Vanno rifatti solo se cambia l'aspetto dell'app: `tools/shoot-ios.sh` per l'app e `tools/webshot.mjs` per il web, poi `cwebp` (vedi Strumenti).
 - **Icone.** Se servono icone nuove: aggiungerle in `tools/icons.mjs` e rilanciarlo.
 - **Privacy.** Se cambia quali dati usano le app, BCW-web, il proxy o BCW-api (nuovi permessi, nuovi dati sincronizzati, nuovi servizi esterni), va aggiornata `privacy/index.html`, insieme alla data «Aggiornata il …» in cima.
-- **App Store.** Quando BCW sarà sull'App Store:
-  - nella pagina principale, sostituire "In arrivo su App Store" con il link alla pagina dell'App Store nella scheda "iPhone e iPad", nell'hero e nella domanda "Quando arriva su App Store?";
-  - aggiornare la nota sull'acquisto di BCW+ ("appena BCW sarà su App Store") e, nel supporto, l'avviso nella risposta su AltStore ("Appena BCW sarà sull'App Store…").
 
 ## Design
 

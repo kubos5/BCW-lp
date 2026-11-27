@@ -99,14 +99,14 @@
             <p>Apri una issue su GitHub con la versione di BCW, il dispositivo e i passaggi per ripetere il problema.</p>
           </div>
         </a>
-        <a href="https://github.com/kubos5/BCW/releases/tag/v4.0" class="reveal" style="--d: 1">
+        <a href="https://github.com/kubos5/BCW/releases/tag/v4.0.1" class="reveal" style="--d: 1">
           <div class="card">
             <div class="row">
               <span class="shaped" style="--c: var(--secondary-container); --on-c: var(--on-secondary-container)"><svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><use href="../assets/shapes.svg#sunny"/></svg><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#newReleases"/></svg></span>
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrowUpRight"/></svg>
             </div>
-            <h3 data-version="ios">Novità di BCW 4.0</h3>
-            <p>BCW+, le note di rilascio dopo ogni aggiornamento, la nuova barra di navigazione e tante correzioni.</p>
+            <h3 data-version="ios">Novità di BCW 4.0.1</h3>
+            <p>BCW arriva sull'App Store, con le novità della 4.0: BCW+, le note di rilascio, la nuova barra di navigazione e tante correzioni.</p>
           </div>
         </a>
         <a href="https://app.bcw.kubos5.com/" class="reveal" style="--d: 2">
@@ -137,14 +137,14 @@
             <details id="altstore">
               <summary><span class="q">Come installo BCW su iPhone o iPad senza l'App Store?</span><span class="chev"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevronDown"/></svg></span></summary>
               <div class="answer">
-                <p>Finché BCW non è disponibile sull'App Store, il modo più semplice è firmare l'IPA con <a href="https://altstore.io/">AltStore</a>:</p>
+                <p>Il modo più semplice per avere BCW è l'<a href="https://apps.apple.com/us/app/bcw-better-classeviva/id6835258008">App Store</a>. Se vuoi la build di GitHub, con tutte le funzioni sbloccate, puoi firmare l'IPA con <a href="https://altstore.io/">AltStore</a>:</p>
                 <ol>
                   <li>installa AltServer sul computer e, da lì, AltStore sul tuo iPhone o iPad (le istruzioni sono sul sito di AltStore);</li>
-                  <li>scarica <code data-version="ios">BCW_v4.0.ipa</code> dalla <a href="https://github.com/kubos5/BCW/releases/latest">pagina delle release</a>;</li>
+                  <li>scarica <code data-version="ios">BCW_v4.0.1.ipa</code> dalla <a href="https://github.com/kubos5/BCW/releases/latest">pagina delle release</a>;</li>
                   <li>apri il file con AltStore (Condividi › AltStore, oppure il tasto + nella scheda Le mie app) e accedi con il tuo Apple ID quando te lo chiede;</li>
                   <li>se iOS lo chiede, attiva la <span class="path">Modalità sviluppatore</span> in <span class="path">Impostazioni › Privacy e sicurezza</span> e riavvia.</li>
                 </ol>
-                <div class="callout"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#info"/></svg><span>Serve iOS o iPadOS 26 o successivi. Appena BCW sarà sull'App Store potrai passare a quella versione: gli aggiornamenti arriveranno da soli.</span></div>
+                <div class="callout"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#info"/></svg><span>Serve iOS o iPadOS 26 o successivi. Con la versione dell'App Store, invece, gli aggiornamenti arrivano da soli.</span></div>
               </div>
             </details>
             <details id="ipa">
@@ -152,8 +152,8 @@
               <div class="answer">
                 <p>Nella release trovi due file, che vengono dallo stesso codice:</p>
                 <ul>
-                  <li><code data-version="ios">BCW_v4.0.ipa</code>, la <strong>build GitHub</strong>: tutte le funzioni sono sbloccate e all'apertura BCW ti avvisa quando su GitHub esce una versione nuova. È quella da usare con AltStore.</li>
-                  <li><code data-version="ios">BCW_v4.0_APPSTORE.ipa</code>, la <strong>build dell'App Store</strong>: orario, attività in diretta e widget si sbloccano con BCW+ e non ci sono avvisi delle nuove versioni.</li>
+                  <li><code data-version="ios">BCW_v4.0.1.ipa</code>, la <strong>build GitHub</strong>: tutte le funzioni sono sbloccate e all'apertura BCW ti avvisa quando su GitHub esce una versione nuova. È quella da usare con AltStore.</li>
+                  <li><code data-version="ios">BCW_v4.0.1_APPSTORE.ipa</code>, la <strong>build dell'App Store</strong>: orario, attività in diretta e widget si sbloccano con BCW+ e non ci sono avvisi delle nuove versioni.</li>
                 </ul>
                 <p>Gli avvisi delle nuove versioni si spengono in <span class="path">Impostazioni › Generale</span>.</p>
               </div>
@@ -181,7 +181,7 @@
               <summary><span class="q">Come installo BCW su Android?</span><span class="chev"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevronDown"/></svg></span></summary>
               <div class="answer">
                 <ol>
-                  <li>Scarica l'APK più recente (per esempio <code data-version="android">BCW-3.3.1.apk</code>) dalle <a href="https://github.com/kubos5/BCW-android/releases/latest">release di BCW per Android</a>.</li>
+                  <li>Scarica l'APK più recente (per esempio <code data-version="android">BCW-4.0.1.apk</code>) dalle <a href="https://github.com/kubos5/BCW-android/releases/latest">release di BCW per Android</a>.</li>
                   <li>Aprilo e, quando Android lo chiede, consenti l'installazione di app da questa fonte.</li>
                   <li>Per aggiornare, installa il nuovo APK sopra quello vecchio: account, impostazioni e orario restano.</li>
                 </ol>
@@ -385,7 +385,7 @@
             <details id="build-github">
               <summary><span class="q">Devo comprare BCW+ se uso la build di GitHub?</span><span class="chev"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevronDown"/></svg></span></summary>
               <div class="answer">
-                <p>No: nella build di GitHub (l'IPA <code data-version="ios">BCW_v4.0.ipa</code> o quella che compili da te) tutte le funzioni sono sbloccate, gratis. BCW+ è il modo per sostenere lo sviluppo di BCW, un progetto indipendente e open source.</p>
+                <p>No: nella build di GitHub (l'IPA <code data-version="ios">BCW_v4.0.1.ipa</code> o quella che compili da te) tutte le funzioni sono sbloccate, gratis. BCW+ è il modo per sostenere lo sviluppo di BCW, un progetto indipendente e open source.</p>
               </div>
             </details>
           </div>
@@ -500,7 +500,7 @@
           <article class="repo reveal">
             <span class="shaped"><svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><use href="../assets/shapes.svg#cookie9Sided"/></svg><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ios"/></svg></span>
             <div class="copy">
-              <h3><code>kubos5/BCW</code><span class="chip pill primary mono" data-version="ios">v4.0</span></h3>
+              <h3><code>kubos5/BCW</code><span class="chip pill primary mono" data-version="ios">v4.0.1</span></h3>
               <p class="small">BCW per iPhone e iPad, in Swift e SwiftUI: il progetto principale, con widget, attività in diretta e BCW+.</p>
               <div class="meta"><span class="chip">Swift</span><span class="chip">iOS 26+</span></div>
               <div class="links">
@@ -513,7 +513,7 @@
           <article class="repo reveal" style="--d: 1">
             <span class="shaped" style="--c: var(--secondary-container); --on-c: var(--on-secondary-container)"><svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><use href="../assets/shapes.svg#sunny"/></svg><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#globe"/></svg></span>
             <div class="copy">
-              <h3><code>kubos5/BCW-web</code><span class="chip pill primary mono" data-version="web">v3.3.1</span></h3>
+              <h3><code>kubos5/BCW-web</code><span class="chip pill primary mono" data-version="web">v4.0.1</span></h3>
               <p class="small">BCW per il web, in HTML e JavaScript senza dipendenze né compilazione, con un piccolo proxy per Classeviva.</p>
               <div class="meta"><span class="chip">JavaScript</span><span class="chip">PWA</span></div>
               <div class="links">
@@ -526,7 +526,7 @@
           <article class="repo reveal">
             <span class="shaped" style="--c: var(--tertiary-container); --on-c: var(--on-tertiary-container)"><svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><use href="../assets/shapes.svg#clover8Leaf"/></svg><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#android"/></svg></span>
             <div class="copy">
-              <h3><code>kubos5/BCW-android</code><span class="chip pill primary mono" data-version="android">v3.3.1</span></h3>
+              <h3><code>kubos5/BCW-android</code><span class="chip pill primary mono" data-version="android">v4.0.1</span></h3>
               <p class="small">BCW per Android, in Kotlin e Jetpack Compose, con il contributo di <a href="https://github.com/mikqsdev">mikqsdev</a>.</p>
               <div class="meta"><span class="chip">Kotlin</span><span class="chip">Android 8.0+</span></div>
               <div class="links">
