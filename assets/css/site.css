@@ -1405,13 +1405,14 @@ ul, ol { margin: 0; padding: 0; }
 .faq details[open] .chev { transform: rotate(180deg); background: var(--primary); color: var(--on-primary); border-radius: 12px; }
 .faq summary:hover .chev { background: var(--surface-container-highest); }
 .faq details[open] summary:hover .chev { background: var(--primary); }
-.answer { padding: 0 22px 22px; display: grid; gap: 12px; font-size: 16px; line-height: 1.6; color: var(--on-surface-variant); }
+.answer { padding: 0 22px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow-wrap: break-word; font-size: 16px; line-height: 1.6; color: var(--on-surface-variant); }
 .faq summary .shaped + .q { margin-left: -2px; }
 .faq .shaped ~ .q + .chev { }
 .answer.indent { padding-left: 78px; }
-.answer ol, .answer ul { display: grid; gap: 8px; padding-left: 22px; }
+.answer ol, .answer ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-left: 22px; }
 .answer li::marker { color: var(--primary); font-weight: 700; }
 .answer strong { color: var(--on-surface); font-weight: 650; }
+.answer code { overflow-wrap: anywhere; }
 .answer code, .mono-chip { font-family: var(--mono); font-size: .88em; padding: 2px 7px; border-radius: 6px; background: var(--surface-container-highest); color: var(--on-surface); }
 .answer .path { font-weight: 650; color: var(--on-surface); white-space: nowrap; }
 .callout {
@@ -1662,6 +1663,8 @@ mark { background: color-mix(in srgb, var(--tertiary-container) 85%, transparent
   .news-chip { gap: 8px; font-size: 14px; white-space: nowrap; }
   .faq summary { font-size: 16px; padding-left: 18px; }
   .answer, .answer.indent { padding: 0 18px 18px; }
+  /* Su telefono i percorsi dei menu («Impostazioni › Generale › …») vanno a capo invece di uscire dal riquadro. */
+  .answer .path { white-space: normal; }
   .data-list > div { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
   .prose p, .prose li { font-size: 16px; }
   .callout { padding: 18px; }
