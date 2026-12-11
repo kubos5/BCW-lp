@@ -519,6 +519,7 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 359px) {
   .nav-item { padding: 0 10px; font-size: 13px; }
   .nav-item.active .icon { display: none; }
+  .news-chip { font-size: 13px; gap: 6px; }
 }
 
 /* Cambio di tema con il cerchio che si allarga dal colore scelto (View Transitions). */

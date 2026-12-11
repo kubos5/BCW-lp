@@ -49,14 +49,14 @@ Tutti i percorsi sono relativi, quindi il sito funziona anche in una sottocartel
 node tools/version.mjs ios 4.1
 ```
 
-Si possono aggiornare più piattaforme insieme (`node tools/version.mjs android 4.0 web 4.0`). Senza argomenti, `node tools/version.mjs` mostra le versioni attuali e avvisa se in qualche punto è rimasta quella vecchia.
+Si possono aggiornare più piattaforme insieme (`node tools/version.mjs android 4.1 web 4.1`). Senza argomenti, `node tools/version.mjs` mostra le versioni attuali e avvisa se in qualche punto è rimasta quella vecchia.
 
 Lo script cambia, su entrambe le pagine:
 
 - l'avviso "Novità" in cima alla pagina principale
 - le etichette di versione delle piattaforme (sezione Scarica) e dei repository (supporto)
 - il riquadro "Novità di BCW …" del supporto e il suo link
-- i nomi dei file d'esempio nel supporto: `BCW_v….ipa`, `BCW_v…_APPSTORE.ipa`, `BCW-….apk`
+- i nomi dei file d'esempio nel supporto: `BCW_v….ipa`, `BCW_v…_APPSTORE.ipa`, `BCW_v….apk`
 
 I pulsanti di download non vanno toccati: quelli dell'App Store puntano alla pagina di BCW (`apps.apple.com/…/id6835258008`) e gli altri a `releases/latest`, quindi portano sempre all'ultima versione.
 
