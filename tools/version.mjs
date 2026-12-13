@@ -5,9 +5,10 @@
 //   node tools/version.mjs android 4.0 web 4.0   più piattaforme insieme
 //
 // Nelle pagine ogni testo con una versione è marcato con data-version="ios|android|web": lo script
-// cambia il numero dentro quel testo ("v4.0", "BCW 4.0 sta arrivando…", "BCW_v4.0.ipa") e i link alle
-// release (github.com/kubos5/<repo>/releases/tag/v4.0). Le frasi storiche come "Dalla versione 4.0"
-// non sono marcate e restano com'erano.
+// cambia il numero dentro quel testo ("v4.0", "BCW 4.0 sta arrivando…", "BCW_v4.0.ipa"), i link alle
+// release (github.com/kubos5/<repo>/releases/tag/v4.0) e quelli che scaricano un file
+// (…/releases/download/v4.0/BCW_v4.0.apk), controllando che il file ci sia. Le frasi storiche come
+// "Dalla versione 4.0" non sono marcate e restano com'erano.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +22,8 @@ const marked = (platform) =>
   new RegExp(`(<(\\w+)\\b[^>]*\\bdata-version="${platform}"[^>]*>)([^<]*)(</\\2>)`, 'g');
 const releaseLink = (platform) =>
   new RegExp(`(github\\.com/kubos5/${repos[platform]}/releases/tag/v)(\\d+(?:\\.\\d+)+)`, 'g');
+const downloadLink = (platform) =>
+  new RegExp(`(github\\.com/kubos5/${repos[platform]}/releases/download/)v(\\d+(?:\\.\\d+)+)/([\\w-]+?)\\d+(?:\\.\\d+)+(\\.\\w+)`, 'g');
 
 function fail(message) {
   console.error(message);
@@ -38,6 +41,9 @@ function scan() {
       }
       for (const match of html.matchAll(releaseLink(platform))) {
         found[platform].push({ page, text: `link alla release v${match[2]}`, version: match[2] });
+      }
+      for (const match of html.matchAll(downloadLink(platform))) {
+        found[platform].push({ page, text: `download ${match[0].split('/').pop()}`, version: match[2], url: `https://${match[0]}` });
       }
     }
   }
@@ -74,6 +80,7 @@ for (const page of pages) {
   for (const [platform, version] of Object.entries(updates)) {
     html = html.replace(marked(platform), (_, open, _tag, text, close) => `${open}${text.replace(VERSION, version)}${close}`);
     html = html.replace(releaseLink(platform), `$1${version}`);
+    html = html.replace(downloadLink(platform), `$1v${version}/$3${version}$4`);
   }
   if (html !== before) writeFileSync(path, html);
 }
@@ -81,6 +88,11 @@ for (const page of pages) {
 const found = scan();
 for (const [platform, version] of Object.entries(updates)) {
   console.log(`${platform}: ${version}  ·  ${found[platform].length} punti aggiornati`);
-  for (const spot of found[platform]) console.log(`   ${spot.page}: ${spot.text}`);
+  for (const spot of found[platform]) {
+    console.log(`   ${spot.page}: ${spot.text}`);
+    if (!spot.url) continue;
+    const status = await fetch(spot.url, { method: 'HEAD' }).then((answer) => answer.status, () => 0);
+    if (status !== 200) console.log(`   ATTENZIONE: ${spot.url} non si scarica (${status || 'nessuna risposta'}). La release c'è? Il file si chiama così?`);
+  }
 }
 console.log('\nDa fare a mano: vedi "Nuova versione" nel README.');

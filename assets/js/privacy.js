@@ -1,6 +1,7 @@
 // Informativa sulla privacy: l'indice a lato segue la sezione che si sta leggendo.
 
-import { initModeControls, initReveal } from './ui.js';
+import { initLight } from './light.js';
+import { initBar } from './bar.js';
 
 function initToc() {
   const toc = document.querySelector('[data-toc]');
@@ -28,6 +29,6 @@ function initToc() {
   update();
 }
 
-for (const init of [initReveal, initModeControls, initToc]) {
+for (const init of [initBar, initLight, initToc]) {
   try { init(); } catch (error) { console.error(error); }
 }

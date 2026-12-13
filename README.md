@@ -21,7 +21,7 @@
 
 ## Pagine
 
-- `index.html`: la pagina di BCW (funzioni, attività in diretta e widget, temi, BCW+, account BCW e server proprio, privacy, download, domande)
+- `index.html`: la pagina di BCW (schermate, «E se prendessi…», lezione in diretta, temi, download, BCW+, dati e codice)
 - `support/index.html`: il supporto (`/support`), con ricerca, risoluzione dei problemi per argomento, repository e informazioni. Ogni risposta ha un indirizzo: `support/#altstore` apre quella risposta
 - `privacy/index.html`: l'informativa sulla privacy (`/privacy`, da indicare anche come URL della privacy policy su App Store Connect), con l'indice che segue la lettura
 
@@ -33,7 +33,7 @@ HTML, CSS e JavaScript senza dipendenze né compilazione, come BCW-web: basta un
 python3 -m http.server 8093
 ```
 
-Poi apri http://localhost:8093. Serve un server (non `file://`) perché icone e forme sono in sprite SVG esterni.
+Poi apri http://localhost:8093. Serve un server (non `file://`) perché le icone sono in uno sprite SVG esterno e gli script sono moduli.
 
 ## Pubblicazione
 
@@ -53,72 +53,84 @@ Si possono aggiornare più piattaforme insieme (`node tools/version.mjs android 
 
 Lo script cambia, su entrambe le pagine:
 
-- l'avviso "Novità" in cima alla pagina principale
 - le etichette di versione delle piattaforme (sezione Scarica) e dei repository (supporto)
 - il riquadro "Novità di BCW …" del supporto e il suo link
 - i nomi dei file d'esempio nel supporto: `BCW_v….ipa`, `BCW_v…_APPSTORE.ipa`, `BCW_v….apk`
+- il pulsante "Scarica l'APK", che scarica direttamente `BCW-android/releases/download/v…/BCW_v….apk`
 
-I pulsanti di download non vanno toccati: quelli dell'App Store puntano alla pagina di BCW (`apps.apple.com/…/id6835258008`) e gli altri a `releases/latest`, quindi portano sempre all'ultima versione.
+Il pulsante dell'APK funziona solo se la release è già pubblicata e il file si chiama `BCW_v<versione>.apk`: va quindi lanciato dopo la release, e lo script avvisa se il file non si trova. Il pulsante dell'App Store (`apps.apple.com/…/id6835258008`) e i link a `releases/latest` portano sempre all'ultima versione e non vanno toccati.
 
 Ogni testo con una versione è marcato con `data-version="ios"`, `"android"` o `"web"`: lo script cambia il numero dentro quell'elemento, che deve contenere solo testo (niente altri tag). Per aggiungere una versione in un punto nuovo basta marcarlo così. Le frasi storiche, come "Dalla versione 4.0 i compiti…", non sono marcate e restano com'erano.
 
 ### 2. Da controllare a mano
 
-- **Testo delle novità.** Nel supporto, la riga sotto "Novità di BCW …" descrive cosa porta la versione. Nella pagina principale, l'avviso in cima dice "BCW … è su App Store" e porta all'App Store: con una versione che porta novità vanno cambiati testo e link (per esempio alla release su GitHub).
+- **Testo delle novità.** Nel supporto, la riga sotto "Novità di BCW …" descrive cosa porta la versione.
 - **Funzioni nuove o cambiate.** Vanno aggiunte o corrette:
-  - nella pagina principale: riquadri della sezione Funzioni, nastro delle funzioni sotto l'hero, Attività in diretta, Temi, domande;
+  - nella pagina principale: schermate, La lezione in diretta, Temi, Scarica;
   - nelle risposte del supporto (istruzioni, nomi dei menu, requisiti come "iOS 26 o successivi").
-- **BCW+.** Se cambiano i testi della schermata di acquisto (`PlusPaywallView.swift`), vanno ricopiati nella sezione BCW+, insieme al prezzo se cambia.
-- **Screenshot.** Vanno rifatti solo se cambia l'aspetto dell'app: `tools/shoot-ios.sh` per l'app e `tools/webshot.mjs` per il web, poi `cwebp` (vedi Strumenti).
+- **BCW+.** Se cambia il prezzo o cosa sblocca, va aggiornato il riquadro BCW+ della pagina principale, oltre alle risposte del supporto.
+- **Screenshot.** Vanno rifatti solo se cambia l'aspetto dell'app (vedi Screenshot).
 - **Icone.** Se servono icone nuove: aggiungerle in `tools/icons.mjs` e rilanciarlo.
 - **Privacy.** Se cambia quali dati usano le app, BCW-web, il proxy o BCW-api (nuovi permessi, nuovi dati sincronizzati, nuovi servizi esterni), va aggiornata `privacy/index.html`, insieme alla data «Aggiornata il …» in cima.
 
 ## Design
 
-- Colori, font e forme sono quelli dell'app e di BCW-web: palette Tonal Spot dal rosso mattone di BCW (`#A23E2F`), Google Sans Flex con l'asse ROND, MaterialShapes, molle di M3 Expressive (`linear()`), chiaro e scuro
-- Nella sezione Temi si sceglie uno dei dieci colori dell'app (o uno a piacere): la pagina intera cambia tema con un cerchio che parte dal colore toccato (View Transitions), con i colori generati da `material-color-utilities` come in BCW-web; anche il favicon e l'icona di BCW seguono il tema. Tema e modalità chiara/scura restano salvati nel browser e valgono anche per il supporto
-- Lezione in corso (Dynamic Island, schermata di blocco, widget) che scorre davvero attorno all'ora attuale, simulatore "E se prendessi…" con l'anello ondulato della media (stessa geometria di `RingShape` dell'app), confronto Material 3 Expressive / Liquid Glass
-- I testi di BCW+ sono quelli della schermata di acquisto dell'app (`PlusPaywallView.swift`)
+Material 3 Expressive ridotto all'osso, solo in scuro:
+
+- **Colori:** lo schema scuro di Material 3 dal viola `#6750A4`, con sfondo `#1E1A20` e pulsante principale `#EADDFF`. Sono le variabili in cima a `site.css`
+- **Titoli:** Google Sans Flex con peso 820, larghezza 110% e arrotondamento (`ROND`) 50, quasi sempre su due righe e con una virgola in mezzo
+- **Luce:** la scia sullo sfondo è uno shader WebGL (`light.js`) fisso dietro a tutta la pagina. Scorrendo si abbassa, e in Temi prende il colore scelto. Con «Riduci movimento» resta ferma; senza WebGL ci sono dei gradienti CSS
+- **Movimento:** le molle di M3 Expressive (`linear()`) muovono solo forme e posizioni; i pulsanti premuti diventano più squadrati
+- Il sito non salva nulla nel browser: il colore scelto in Temi vale fino alla chiusura della pagina
 
 ## Struttura
 
 ```
 index.html, support/index.html, privacy/index.html
 assets/
-├── css/site.css          Design system (colori, tipografia, componenti) e tutte le sezioni
-├── js/theme.js           Chiaro/scuro, colore d'accento, cerchio delle View Transitions, favicon
-├── js/ui.js              Pezzi comuni: barra in alto, comparsa allo scorrimento, anello della media
-├── js/site.js            Pagina principale
+├── css/site.css          Colori, tipografia, componenti e tutte le pagine
+├── js/light.js           La luce di sfondo
+├── js/bar.js             Barra in alto
+├── js/home.js            Pagina principale
 ├── js/support.js         Ricerca e filtri del supporto
 ├── js/privacy.js         Indice dell'informativa sulla privacy
-├── js/vendor/            material-color-utilities (Apache 2.0), da BCW-web
 ├── icons.svg             Material Symbols Rounded (Apache 2.0), generato da tools/icons.mjs
-├── shapes.svg            Forme di Material 3 Expressive, generato da tools/shapes.mjs
-├── fonts/                Google Sans Flex (licenza OFL)
-└── img/                  Icona, immagine per i social, screenshot (shots/ dell'app, web/ di BCW-web)
-tools/                    Script per icone, forme e screenshot
+├── fonts/                Google Sans Flex (licenza OFL), generato da tools/font.py
+└── img/                  Icona, immagine per i social, screenshot (app/)
+tools/                    Script per icone, font, versioni e screenshot
+```
+
+## Screenshot
+
+Stanno in `assets/img/app/`, in WebP: 640 × 1428 px quelli del telefono (fatti su un Pixel 9 Pro), 1600 px di larghezza quello del computer. Per cambiarne uno basta sostituire il file con lo stesso nome; se cambiano le proporzioni vanno aggiornati anche `width` e `height` in `index.html`.
+
+| File | Schermata |
+| --- | --- |
+| `oggi.webp` | Dashboard, in viola |
+| `oggi-<colore>.webp` | La stessa Dashboard negli altri colori di Temi (blu, petrolio, verde, oro, arancio, mattone, rosa) |
+| `voti.webp`, `orario.webp`, `bacheca.webp` | Voti, Orario di oggi con una lezione in corso, Bacheca |
+| `widget.webp` | Schermata Home con i widget |
+| `web.webp` | BCW per il web sul computer, 1440 × 900 |
+
+Tutti con la demo, in scuro e con il colore personalizzato `#6750A4` (tranne `oggi-<colore>`).
+
+```
+cwebp -q 84 -m 6 -resize 640 0 oggi.png -o assets/img/app/oggi.webp
 ```
 
 ## Strumenti
 
-Gli script leggono le repo accanto a questa (`../BCW`, `../BCW-web`).
+Gli script leggono le repo accanto a questa (`../BCW`, `../BCW-android`).
 
 - `node tools/icons.mjs`: rigenera `assets/icons.svg` dalle icone dell'app iOS; per un'icona nuova aggiungere il nome all'elenco nello script
-- `node tools/shapes.mjs`: rigenera `assets/shapes.svg` da `js/shapes.js` di BCW-web
+- `python tools/font.py`: rigenera il font del sito da quello completo di BCW per Android (`../BCW-android`)
 - `tools/shoot-ios.sh <cartella>`: screenshot della demo dell'app sul simulatore (build Debug di BCW installata), in chiaro e in scuro e nei dieci colori d'accento
 - `node tools/webshot.mjs …`: screenshot della demo di BCW-web con Chrome headless
 - `node tools/version.mjs`: versioni scritte nel sito (vedi Nuova versione)
 
-Gli screenshot si convertono in WebP larghi 720 px (app) e 1600 px (web):
-
-```
-cwebp -q 80 -m 6 -resize 720 0 l-dashboard.png -o assets/img/shots/l-dashboard.webp
-```
-
-I nomi iniziano con `l-` (chiaro) e `d-` (scuro); la Dashboard nei colori d'accento è `l-accent-<colore>.webp` e `d-accent-<colore>.webp`.
 
 ---
 
 ## Licenza
 
-Distribuito con licenza MIT. Google Sans Flex è distribuito con licenza SIL Open Font License; Material Symbols e material-color-utilities con licenza Apache 2.0.
+Distribuito con licenza MIT. Google Sans Flex è distribuito con licenza SIL Open Font License; Material Symbols con licenza Apache 2.0.

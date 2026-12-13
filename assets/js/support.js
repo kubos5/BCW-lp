@@ -1,9 +1,10 @@
 // Pagina di supporto: ricerca nelle domande, filtri per argomento e collegamenti diretti alle risposte
 // (support/#altstore apre quella risposta).
 
-import { initModeControls, initReveal } from './ui.js';
+import { initLight } from './light.js';
+import { initBar } from './bar.js';
 
-for (const init of [initReveal, initModeControls]) {
+for (const init of [initBar, initLight]) {
   try { init(); } catch (error) { console.error(error); }
 }
 
@@ -70,6 +71,12 @@ function apply() {
       highlight($('.q', item), match ? words : []);
       if (match) visible++;
     }
+    // Gli angoli grandi vanno alla prima e all'ultima risposta che si vedono.
+    const visibleItems = $$('details:not([hidden])', section);
+    for (const item of $$('details', section)) {
+      item.classList.toggle('first', item === visibleItems[0]);
+      item.classList.toggle('last', item === visibleItems.at(-1));
+    }
     section.hidden = visible === 0;
     shown += visible;
   }
@@ -104,5 +111,6 @@ function openFromHash() {
   requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
 }
 
+apply();
 addEventListener('hashchange', openFromHash);
 openFromHash();
