@@ -1,7 +1,8 @@
-// Pagina principale: schermate, «E se prendessi…», lezione in corso, colori, piattaforma.
+// Pagina principale: schermate, «E se prendessi…», lezione in corso, colori, piattaforma (platform.js).
 
 import { initLight } from './light.js';
 import { initBar } from './bar.js';
+import { initPlatform } from './platform.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -377,14 +378,4 @@ function initThemes() {
   // Tornando indietro il browser può ricordare una scelta diversa dal viola.
   const checked = $('input:checked', group).value;
   if (checked !== 'viola') apply(checked);
-}
-
-// MARK: - Piattaforma
-
-/** Nell'elenco dei download il pulsante in evidenza è quello del dispositivo di chi visita. */
-function initPlatform() {
-  const agent = navigator.userAgent;
-  const touchMac = /Macintosh/.test(agent) && navigator.maxTouchPoints > 1; // iPad che si presenta come Mac
-  const platform = /iPhone|iPad|iPod/.test(agent) || touchMac ? 'ios' : /Android/.test(agent) ? 'android' : 'web';
-  for (const row of $$('[data-platform]')) $('.btn', row).classList.toggle('main', row.dataset.platform === platform);
 }

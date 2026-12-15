@@ -206,6 +206,17 @@ body::before {
 .more svg { width: 28px; height: 28px; animation: nod 2.6s var(--effects) infinite; }
 @keyframes nod { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(6px); } }
 
+/* MARK: Pagina non trovata */
+
+/* Le cifre si gonfiano una dopo l'altra, come il titolo della pagina principale. */
+.lost { padding-bottom: calc(var(--bar) + 24px); }
+.lost h1 { font-size: clamp(7rem, 34vw, 15rem); line-height: 1; letter-spacing: -.02em; animation: none; }
+.lost h1 span { display: inline-block; animation: swell 1s var(--spring-soft) backwards; }
+.lost h1 span:nth-child(2) { animation-delay: .07s; }
+.lost h1 span:nth-child(3) { animation-delay: .14s; }
+.lost p { margin-top: 16px; color: var(--muted); }
+.lost .actions { margin-top: clamp(32px, 6vh, 56px); }
+
 /* MARK: Telefono */
 
 .phone {

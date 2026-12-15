@@ -14,7 +14,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', 'support/index.html'];
+const pages = ['index.html', 'download/index.html', 'support/index.html'];
 const repos = { ios: 'BCW', web: 'BCW-web', android: 'BCW-android' };
 
 const VERSION = /\d+(?:\.\d+)+/;

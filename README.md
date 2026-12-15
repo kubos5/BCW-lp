@@ -22,8 +22,10 @@
 ## Pagine
 
 - `index.html`: la pagina di BCW (schermate, «E se prendessi…», lezione in diretta, temi, download, BCW+, dati e codice)
+- `download/index.html`: solo i download (`/download`), dove porta «Scarica ora». Le righe delle piattaforme sono una copia di quelle della pagina principale: se ne cambi una, cambia anche l'altra
 - `support/index.html`: il supporto (`/support`), con ricerca, risoluzione dei problemi per argomento, repository e informazioni. Ogni risposta ha un indirizzo: `support/#altstore` apre quella risposta
 - `privacy/index.html`: l'informativa sulla privacy (`/privacy`, da indicare anche come URL della privacy policy su App Store Connect), con l'indice che segue la lettura
+- `404.html`: la pagina per gli indirizzi che non esistono. GitHub Pages la mostra a qualsiasi profondità (`/qualcosa/altro`), quindi i suoi percorsi partono dalla radice (`/assets/…`) e non da dove si trova il file
 
 HTML, CSS e JavaScript senza dipendenze né compilazione, come BCW-web: basta un qualsiasi hosting statico.
 
@@ -33,7 +35,7 @@ HTML, CSS e JavaScript senza dipendenze né compilazione, come BCW-web: basta un
 python3 -m http.server 8093
 ```
 
-Poi apri http://localhost:8093. Serve un server (non `file://`) perché le icone sono in uno sprite SVG esterno e gli script sono moduli.
+Poi apri http://localhost:8093. Serve un server (non `file://`) perché le icone sono in uno sprite SVG esterno e gli script sono moduli. Il server di Python non usa `404.html` per gli indirizzi sbagliati: per vederla apri http://localhost:8093/404.html.
 
 ## Pubblicazione
 
@@ -53,10 +55,10 @@ Si possono aggiornare più piattaforme insieme (`node tools/version.mjs android 
 
 Lo script cambia, su entrambe le pagine:
 
-- le etichette di versione delle piattaforme (sezione Scarica) e dei repository (supporto)
+- le etichette di versione delle piattaforme (sezione Scarica e `/download`) e dei repository (supporto)
 - il riquadro "Novità di BCW …" del supporto e il suo link
 - i nomi dei file d'esempio nel supporto: `BCW_v….ipa`, `BCW_v…_APPSTORE.ipa`, `BCW_v….apk`
-- il pulsante "Scarica l'APK", che scarica direttamente `BCW-android/releases/download/v…/BCW_v….apk`
+- il pulsante "Scarica l'APK" (pagina principale e `/download`), che scarica direttamente `BCW-android/releases/download/v…/BCW_v….apk`
 
 Il pulsante dell'APK funziona solo se la release è già pubblicata e il file si chiama `BCW_v<versione>.apk`: va quindi lanciato dopo la release, e lo script avvisa se il file non si trova. Il pulsante dell'App Store (`apps.apple.com/…/id6835258008`) e i link a `releases/latest` portano sempre all'ultima versione e non vanno toccati.
 
@@ -86,12 +88,14 @@ Material 3 Expressive ridotto all'osso, solo in scuro:
 ## Struttura
 
 ```
-index.html, support/index.html, privacy/index.html
+index.html, download/index.html, support/index.html, privacy/index.html, 404.html
 assets/
 ├── css/site.css          Colori, tipografia, componenti e tutte le pagine
 ├── js/light.js           La luce di sfondo
 ├── js/bar.js             Barra in alto
 ├── js/home.js            Pagina principale
+├── js/page.js            /download e pagina 404
+├── js/platform.js        Pulsante in evidenza per il dispositivo di chi visita
 ├── js/support.js         Ricerca e filtri del supporto
 ├── js/privacy.js         Indice dell'informativa sulla privacy
 ├── icons.svg             Material Symbols Rounded (Apache 2.0), generato da tools/icons.mjs
