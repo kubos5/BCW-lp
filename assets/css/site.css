@@ -354,18 +354,24 @@ body::before {
 /* MARK: In diretta */
 
 .lesson {
-  max-width: 760px; margin-inline: auto; padding: clamp(28px, 5vw, 48px);
+  container-type: inline-size;
+  max-width: 760px; margin-inline: auto; padding: clamp(20px, 6vw, 48px);
   border-radius: 48px; background: var(--tonal); color: var(--on-tonal);
   transition: background-color .4s var(--effects);
 }
-.lesson-row { display: flex; align-items: end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
-.lesson h3 { margin-top: 2px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+/* Le misure seguono la larghezza della scheda (cqi), così ogni riga ci sta su una riga sola anche sugli
+   schermi più stretti. Se il telefono ingrandisce il testo più del previsto, si accorcia coi puntini la parte
+   a sinistra: il tempo che manca e la lezione dopo restano interi. */
+.lesson-row { display: flex; align-items: end; justify-content: space-between; gap: 12px; font-size: min(1.125rem, 5.2cqi); }
+.lesson-row > :first-child { min-width: 0; }
+.lesson-row > :last-child { flex-shrink: 0; max-width: 100%; text-align: right; }
+.lesson-row p, .lesson-row h3 { overflow-x: clip; white-space: nowrap; text-overflow: ellipsis; }
+.lesson h3, .lesson-time { margin-top: 2px; font-size: min(3rem, 11cqi); line-height: 1.1; }
 .lesson-time {
-  color: var(--ink); font-size: clamp(2rem, 6vw, 3rem); font-weight: 820; font-stretch: 110%; line-height: 1.1;
+  color: var(--ink); font-weight: 820; font-stretch: 110%;
   font-variation-settings: 'ROND' 50; font-feature-settings: 'tnum';
 }
-.lesson-time small { font-size: 1.125rem; font-weight: 400; font-stretch: 100%; color: var(--on-tonal); }
-.wave { display: block; width: 100%; height: 24px; margin: 28px 0 20px; overflow: visible; fill: none; stroke-width: 6; stroke-linecap: round; }
+.wave { display: block; width: 100%; height: 24px; margin: clamp(20px, 7cqi, 28px) 0 clamp(14px, 5cqi, 20px); overflow: visible; fill: none; stroke-width: 6; stroke-linecap: round; }
 .wave .done { stroke: var(--button); }
 .wave .rest { stroke: rgb(255 255 255 / .2); }
 
