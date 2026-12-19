@@ -135,11 +135,21 @@
               <summary><span class="q">Come installo BCW su Android?</span><span class="chev"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevronDown"/></svg></span></summary>
               <div class="answer">
                 <ol>
-                  <li>Scarica l'APK più recente (per esempio <code data-version="android">BCW_v4.1.apk</code>) dalle <a href="https://github.com/kubos5/BCW-android/releases/latest">release di BCW per Android</a>.</li>
+                  <li>Scarica l'APK più recente della <a href="#apk-build">build GitHub</a> (per esempio <code data-version="android">BCW_v4.1.1.apk</code>) dalle <a href="https://github.com/kubos5/BCW-android/releases/latest">release di BCW per Android</a>.</li>
                   <li>Aprilo e, quando Android lo chiede, consenti l'installazione di app da questa fonte.</li>
                   <li>Per aggiornare, installa il nuovo APK sopra quello vecchio: account, impostazioni e orario restano.</li>
                 </ol>
                 <p>Serve Android 8.0 o successivo; la lezione in corso come Live Update arriva da Android 16.</p>
+              </div>
+            </details>
+            <details id="apk-build">
+              <summary><span class="q">Quale APK devo scaricare?</span><span class="chev"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevronDown"/></svg></span></summary>
+              <div class="answer">
+                <p>Dalla 4.1.1 nella release trovi due file, che vengono dallo stesso codice:</p>
+                <ul>
+                  <li><code data-version="android">BCW_v4.1.1.apk</code>, la <strong>build GitHub</strong>: tutte le funzioni sono sbloccate e BCW ti avvisa quando su GitHub esce una versione nuova, che si installa dentro all'app. È quella da scaricare.</li>
+                  <li><code data-version="android">BCW_v4.1.1.PLAYSTORE.apk</code>, la <strong>build del Play Store</strong>: orario, widget e lezione in corso si sbloccano con BCW+ e non ci sono avvisi delle nuove versioni.</li>
+                </ul>
               </div>
             </details>
             <details id="pwa">
@@ -471,7 +481,7 @@
           </article>
           <article class="row repo">
             <div>
-              <h3><code>kubos5/BCW-android</code><span class="version" data-version="android">v4.1</span></h3>
+              <h3><code>kubos5/BCW-android</code><span class="version" data-version="android">v4.1.1</span></h3>
               <p>BCW per Android, in Kotlin e Jetpack Compose, con il contributo di <a href="https://github.com/mikqsdev">mikqsdev</a>.</p>
               <p class="tech"><span>Kotlin</span><span>Android 8.0+</span></p>
             </div>
