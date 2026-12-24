@@ -41,7 +41,7 @@
       <h1>I tuoi dati, spiegati bene</h1>
       <p>Quali dati usano BCW per iPhone, iPad e Apple Watch, per Android e per il web, cosa c'è sul server di BCW se crei un account, e come cancellare tutto.</p>
       <div class="chips">
-        <span class="chip"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#history"/></svg>Aggiornata il 23 dicembre 2026</span>
+        <span class="chip"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#history"/></svg>Aggiornata il 24 dicembre 2026</span>
         <a class="chip" href="https://github.com/kubos5/BCW-lp/commits/main/privacy/index.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>Versioni precedenti</a>
         </div>
     </section>
@@ -59,7 +59,7 @@
           </div>
           <div>
             <h3>Account BCW, se vuoi</h3>
-            <p>Sul server solo ciò che serve a sincronizzare. Voti, assenze e il resto del registro no.</p>
+            <p>Sul server solo ciò che serve a sincronizzare. Voti, assenze e testi del registro no.</p>
           </div>
           <div>
             <h3>Cancelli tutto quando vuoi</h3>
@@ -114,33 +114,49 @@
 
           <section id="spid">
             <h2>Accesso con SPID o CIE</h2>
-            <p>Su Android puoi entrare in Classeviva anche con SPID o CIE. È una funzione in beta.</p>
+            <p>Su iPhone, iPad e Android puoi entrare in Classeviva anche con SPID o CIE. È una funzione in beta.</p>
             <ul>
               <li><strong>Dove scrivi la password.</strong> BCW apre il sito di Classeviva, che ti porta alla pagina del tuo gestore SPID o a quella della CIE. Nome utente, password e codici li scrivi lì, o nell'app del gestore o CieID: BCW non li legge e non li salva.</li>
               <li><strong>Cosa riceve BCW.</strong> Ad accesso riuscito Classeviva dà a BCW un permesso di accesso al tuo profilo. BCW lo legge dall'ultima pagina, quella di Classeviva, e non riceve altri dati da SPID o CIE.</li>
-              <li><strong>Dove resta.</strong> Il permesso è cifrato sul telefono e va solo a Classeviva. Questi account non si abbinano all'account BCW, quindi sul server di BCW non ne resta nulla.</li>
-              <li><strong>Quanto dura.</strong> Circa ogni 30 giorni Classeviva può chiederti di rifare l'accesso. Il permesso si cancella dal telefono quando esci dall'account; i cookie e i dati della pagina di accesso, prima e dopo ogni accesso.</li>
+              <li><strong>Dove resta.</strong> Il permesso è salvato solo su quel dispositivo (su iPhone e iPad nel Portachiavi, su Android cifrato) e va solo a Classeviva. Questi account non si abbinano all'account BCW, quindi sul server di BCW non ne resta nulla, e non passano ad Apple Watch.</li>
+              <li><strong>Quanto dura.</strong> Circa ogni 30 giorni Classeviva può chiederti di rifare l'accesso. Il permesso si cancella dal dispositivo quando esci dall'account; i cookie e i dati della pagina di accesso, appena l'accesso finisce.</li>
             </ul>
           </section>
 
           <section id="intelligenti">
             <h2>Funzioni intelligenti</h2>
-            <p>Su Android BCW può riconoscere le verifiche scritte come semplici avvisi, trovare le scadenze nelle comunicazioni, riassumere la giornata e proporti cosa studiare. Di serie lo fa con delle regole, sul telefono e senza mandare nulla a nessuno. In <span class="path">Impostazioni › Funzioni intelligenti</span> puoi aggiungere un modello di intelligenza artificiale:</p>
+            <p>Su iPhone, iPad, Android e web BCW può riconoscere le verifiche scritte come semplici avvisi, trovare le scadenze nelle comunicazioni, riassumere la giornata e proporti cosa studiare. Di serie lo fa con delle regole, sul dispositivo e senza mandare nulla a nessuno. In <span class="path">Impostazioni › Funzioni intelligenti</span> puoi aggiungere un modello di intelligenza artificiale:</p>
             <dl class="data-list">
               <div>
-                <dt>Sul telefono</dt>
-                <dd>Gemini Nano, che fa parte di Android, o Gemma 4, che BCW scarica da Hugging Face una volta sola. I testi non escono dal telefono.</dd>
+                <dt>Sul dispositivo</dt>
+                <dd>Il modello di Apple Intelligence su iPhone e iPad, Gemini Nano su Android, oppure Gemma 4, anche nel browser di un computer. I testi non escono dal dispositivo. Gemma 4 si scarica una volta sola da Hugging Face, che riceve solo la richiesta del file.</dd>
               </div>
               <div>
                 <dt>Un servizio online scelto da te</dt>
-                <dd>Con l'indirizzo e la chiave che inserisci tu. I testi vanno direttamente a quel servizio, senza passare dai server di BCW, e solo dopo che hai accettato. La chiave resta cifrata sul telefono.</dd>
+                <dd>Con l'indirizzo e la chiave che inserisci tu. I testi vanno direttamente a quel servizio, senza passare dal server o dal proxy di BCW, e solo dopo che hai accettato. La chiave resta sul dispositivo: nel Portachiavi su iPhone e iPad, cifrata su Android. Nel browser non è cifrata, ma puoi scegliere di non salvarla.</dd>
               </div>
             </dl>
-            <p>Al servizio online arrivano i testi degli avvisi dell'agenda che le regole non capiscono, il titolo e le frasi con una data delle comunicazioni che apri (anche degli allegati), gli argomenti delle prove e i nomi delle materie. Quando lo chiedi tu, anche le parole che cerchi e in quali ore si è svolta ogni materia. <strong>Non gli arrivano mai i voti, i file interi e le credenziali di Classeviva.</strong></p>
+            <h3>Cosa arriva al servizio online</h3>
+            <ul>
+              <li>I testi degli avvisi dell'agenda che le regole non capiscono.</li>
+              <li>Il titolo e le frasi con una data delle comunicazioni che apri, anche degli allegati.</li>
+              <li>Gli argomenti delle prove, anche di quelle già fatte, e i nomi delle materie.</li>
+              <li>Quando lo chiedi tu, le parole che cerchi e in quali ore si è svolta ogni materia.</li>
+            </ul>
+            <p><strong>Non gli arrivano mai i voti, i file interi e le credenziali di Classeviva.</strong> BCW non riceve né questi testi né le risposte del servizio, tranne le sigle spiegate qui sotto se hai un account BCW.</p>
             <div class="callout">
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#info"/></svg>
               <p>Questi testi a volte contengono nomi di persone. Cosa ne fa il servizio dipende dalle sue condizioni: leggile prima di accettare, soprattutto se è gratuito, e controlla l'età minima. Per smettere scegli un altro motore o tocca «Elimina la chiave».</p>
             </div>
+            <h3 id="risposte">Risposte del modello e account BCW</h3>
+            <p>Con un account BCW, ciò che un modello capisce su Android o sul web arriva anche agli altri telefoni Android e browser in cui usi l'account, così lo vedi pure dove un modello non c'è. Sul server va, per ogni avviso, prova o comunicazione:</p>
+            <ul>
+              <li>il suo codice su Classeviva e il giorno a cui si riferisce;</li>
+              <li>la risposta in sigle, per esempio V per verifica, o i codici dei voti su argomenti simili (non i voti);</li>
+              <li>un'impronta del testo, cioè un codice che serve a capire se il docente l'ha cambiato.</li>
+            </ul>
+            <p>I testi non ci vanno mai. Se non vuoi mandare nemmeno questo, spegni <span class="path">Impostazioni › Account › Da sincronizzare › Risposte del modello</span> su ogni dispositivo.</p>
+            <h3>Ricerche per studiare</h3>
             <p>«Cosa studiare» propone anche ricerche su YouTube e Google. Si aprono solo se le tocchi, e contengono l'argomento e la materia.</p>
           </section>
 
@@ -165,6 +181,10 @@
                 <dd>Le preferenze che valgono su tutti i dispositivi: voti, Dashboard, Orario, Aspetto, assenze consentite e quali compiti hai segnato come fatti. Dalle funzioni intelligenti: quali sono accese, le correzioni che fai agli avvisi (senza il loro testo), i nomi che dai alle materie, i giorni senza studio e le sessioni di studio fatte. Blocco, promemoria, notifiche, Liquid Glass, il modello scelto e la chiave del servizio online restano sul dispositivo.</dd>
               </div>
               <div>
+                <dt>Risposte del modello</dt>
+                <dd>Solo se usi un modello di intelligenza artificiale: cosa ha capito di avvisi, prove e comunicazioni, in sigle e codici, <a href="#risposte">senza i testi</a>.</dd>
+              </div>
+              <div>
                 <dt>Orario</dt>
                 <dd>L'orario di ogni account abbinato, con i file e le foto allegati (fino a 100 MB in tutto).</dd>
               </div>
@@ -173,7 +193,7 @@
                 <dd>Per fermare chi prova a indovinare le password: un contatore degli accessi sbagliati per nome utente e per indirizzo IP, e delle registrazioni per indirizzo IP.</dd>
               </div>
             </dl>
-            <p><strong>Sul server non ci sono voti, assenze, note, comunicazioni né altri dati del registro:</strong> anche con l'account BCW le app li scaricano direttamente da Classeviva.</p>
+            <p><strong>Sul server non ci sono voti, assenze, note né i testi di avvisi e comunicazioni:</strong> anche con l'account BCW le app li scaricano direttamente da Classeviva. Di compiti, avvisi, comunicazioni e voti può esserci solo il codice, per ricordare i compiti fatti, le tue correzioni, lo studio e le risposte del modello.</p>
             <div class="callout">
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#info"/></svg>
               <p>Le credenziali di Classeviva sono cifrate con una chiave che sta solo sul server, che deve poterle decifrare per mandarle alle tue app quando entri: non è una cifratura end-to-end. Se preferisci che non lascino mai il dispositivo, usa BCW senza account BCW o con un <a href="#server">server tuo</a>.</p>
@@ -185,7 +205,8 @@
           <section id="web">
             <h2>BCW per il web</h2>
             <p>Il browser non può contattare Classeviva direttamente, quindi <a href="https://app.bcw.kubos5.com/">BCW per il web</a> passa da un proxy: un piccolo programma su Cloudflare che inoltra le richieste solo ai server di Classeviva. Credenziali e token ci passano per arrivare a Classeviva, ma il proxy non salva nulla: niente database e niente registri delle richieste.</p>
-            <p>Nel browser, BCW per il web salva le credenziali e le impostazioni (<code>localStorage</code>) e una copia dei dati del registro per l'uso offline (IndexedDB). Le notifiche arrivano dal browser mentre BCW è aperta. Per cancellare tutto esci dall'account, oppure cancella i dati del sito dalle impostazioni del browser.</p>
+            <p>Nel browser, BCW per il web salva le credenziali e le impostazioni (<code>localStorage</code>) e una copia dei dati del registro per l'uso offline (IndexedDB). Le notifiche arrivano dal browser mentre BCW è aperta. Uscendo dall'account si cancellano le sue credenziali e i dati del registro; per togliere tutto, cancella i dati del sito dalle impostazioni del browser.</p>
+            <p>Se scegli Gemma 4, il browser salva anche il modello e la libreria di Google che lo fa funzionare, che arriva da jsDelivr. Il modello e la chiave di un servizio online non si cancellano uscendo dall'account: si eliminano da <span class="path">Impostazioni › Funzioni intelligenti</span>.</p>
             <p>Il proxy si può cambiare dalla schermata di accesso o da <span class="path">Impostazioni › Server</span>, anche con uno <a href="https://github.com/kubos5/BCW-web">ospitato da te</a>.</p>
           </section>
 
@@ -224,7 +245,7 @@
               </div>
               <div>
                 <dt><a href="https://www.apple.com/legal/privacy/">Apple</a></dt>
-                <dd>App Store e acquisto di BCW+ su iPhone, iPad e Apple Watch.</dd>
+                <dd>App Store e acquisto di BCW+ su iPhone, iPad e Apple Watch; il modello di Apple Intelligence, che lavora sul dispositivo.</dd>
               </div>
               <div>
                 <dt><a href="https://policies.google.com/privacy?hl=it">Google</a></dt>
@@ -234,6 +255,14 @@
                 <dt><a href="https://huggingface.co/privacy">Hugging Face</a></dt>
                 <dd>Ospita <a href="https://huggingface.co/kubos5/bcw-gemma-4">Gemma 4 per BCW</a>, che scarichi solo se lo scegli. Può trattare dati tecnici del download, come l'indirizzo IP; BCW non gli manda dati tuoi.</dd>
               </div>
+              <div>
+                <dt><a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr</a></dt>
+                <dd>Solo sul web e solo se scegli Gemma 4: distribuisce la libreria che lo fa funzionare. Può trattare dati tecnici del download, come l'indirizzo IP; BCW non gli manda dati tuoi.</dd>
+              </div>
+              <div>
+                <dt>Il tuo servizio di intelligenza artificiale</dt>
+                <dd>Solo se ne aggiungi uno: riceve i testi elencati in <a href="#intelligenti">Funzioni intelligenti</a>, e valgono le condizioni che hai accettato con lui.</dd>
+              </div>
             </dl>
           </section>
 
@@ -242,6 +271,7 @@
             <ul>
               <li><strong>Sul dispositivo:</strong> credenziali, permesso di SPID o CIE e dati scaricati finché non esci dall'account; l'orario finché non lo cancelli o disinstalli l'app; Gemma 4 e la chiave del servizio online finché non li elimini dalle Impostazioni.</li>
               <li><strong>Account BCW:</strong> finché non lo elimini. Eliminandolo si cancella subito tutto; scollegando un account Classeviva si cancellano anche il suo orario e i suoi file.</li>
+              <li><strong>Risposte del modello:</strong> quelle su giorni passati da più di 30 giorni si tolgono quando ne arriva una nuova. Se spegni la voce in Da sincronizzare non se ne mandano altre, ma quelle già sul server ci restano finché non elimini l'account BCW.</li>
               <li><strong>Sessioni:</strong> scadono dopo 180 giorni senza uso; cambiando password si chiudono quelle degli altri dispositivi.</li>
               <li><strong>File dell'orario:</strong> quelli che l'orario non cita più vengono cancellati al salvataggio successivo.</li>
               <li><strong>Tentativi:</strong> il contatore conta solo gli ultimi 15 minuti (accessi) o l'ultima ora (registrazioni), e quello per nome utente si azzera al primo accesso riuscito. L'ultimo valore resta nel database finché non viene sostituito da un nuovo tentativo.</li>

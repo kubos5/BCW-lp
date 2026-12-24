@@ -611,6 +611,8 @@ code { padding: .12em .4em; border-radius: 8px; background: rgb(15 13 19 / .55);
 .toc a.active { background: var(--tonal); color: var(--on-tonal); }
 .prose section + section { margin-top: 72px; }
 .prose h2 { font-size: clamp(1.75rem, 6vw, 2.25rem); }
+.prose h3 { font-size: 1.25rem; }
+.prose section > h3 { margin-top: 32px; }
 .data-list { display: grid; gap: 4px; }
 .data-list > div { padding: 20px 24px; border-radius: 10px; background: var(--surface-high); }
 .data-list > div:first-child { border-top-left-radius: 28px; border-top-right-radius: 28px; }
