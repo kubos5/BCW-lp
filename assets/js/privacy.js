@@ -1,4 +1,4 @@
-// Informativa sulla privacy: l'indice a lato segue la sezione che si sta leggendo.
+// Informativa sulla privacy e Acquisti e rimborsi: l'indice a lato segue la sezione che si sta leggendo.
 
 import { initLight } from './light.js';
 import { initBar } from './bar.js';
