@@ -25,6 +25,7 @@
 - `download/index.html`: solo i download (`/download`), dove porta «Scarica ora». Le righe delle piattaforme sono una copia di quelle della pagina principale: se ne cambi una, cambia anche l'altra
 - `support/index.html`: il supporto (`/support`), con ricerca, risoluzione dei problemi per argomento, repository e informazioni. Ogni risposta ha un indirizzo: `support/#altstore` apre quella risposta
 - `privacy/index.html`: l'informativa sulla privacy (`/privacy`, da indicare anche come URL della privacy policy su App Store Connect), con l'indice che segue la lettura
+- `refunds/index.html`: acquisti e rimborsi di BCW+ (`/refunds`, da indicare anche a Stripe), con lo stesso layout dell'informativa
 - `404.html`: la pagina per gli indirizzi che non esistono. GitHub Pages la mostra a qualsiasi profondità (`/qualcosa/altro`), quindi i suoi percorsi partono dalla radice (`/assets/…`) e non da dove si trova il file
 
 HTML, CSS e JavaScript senza dipendenze né compilazione, come BCW-web: basta un qualsiasi hosting statico.
@@ -70,7 +71,7 @@ Ogni testo con una versione è marcato con `data-version="ios"`, `"android"` o `
 - **Funzioni nuove o cambiate.** Vanno aggiunte o corrette:
   - nella pagina principale: schermate, La lezione in diretta, Temi, Scarica;
   - nelle risposte del supporto (istruzioni, nomi dei menu, requisiti come "iOS 26 o successivi").
-- **BCW+.** Se cambia il prezzo o cosa sblocca, va aggiornato il riquadro BCW+ della pagina principale, oltre alle risposte del supporto.
+- **BCW+.** Se cambia il prezzo o cosa sblocca, va aggiornato il riquadro BCW+ della pagina principale, oltre alle risposte del supporto e a `refunds/index.html`. Quando BCW+ sarà in vendita anche su Google Play o sul web, lì va tolto l'avviso «Oggi BCW+ si compra nell'App Store», e per il web va aggiunta Stripe all'informativa sulla privacy.
 - **Screenshot.** Vanno rifatti solo se cambia l'aspetto dell'app (vedi Screenshot).
 - **Icone.** Se servono icone nuove: aggiungerle in `tools/icons.mjs` e rilanciarlo.
 - **Privacy.** Se cambia quali dati usano le app, BCW-web, il proxy o BCW-api (nuovi permessi, nuovi dati sincronizzati, nuovi servizi esterni), va aggiornata `privacy/index.html`, insieme alla data «Aggiornata il …» in cima.
@@ -88,7 +89,7 @@ Material 3 Expressive ridotto all'osso, solo in scuro:
 ## Struttura
 
 ```
-index.html, download/index.html, support/index.html, privacy/index.html, 404.html
+index.html, download/index.html, support/index.html, privacy/index.html, refunds/index.html, 404.html
 assets/
 ├── css/site.css          Colori, tipografia, componenti e tutte le pagine
 ├── js/light.js           La luce di sfondo
@@ -97,7 +98,7 @@ assets/
 ├── js/page.js            /download e pagina 404
 ├── js/platform.js        Pulsante in evidenza per il dispositivo di chi visita
 ├── js/support.js         Ricerca e filtri del supporto
-├── js/privacy.js         Indice dell'informativa sulla privacy
+├── js/privacy.js         Indice dell'informativa sulla privacy e di Acquisti e rimborsi
 ├── icons.svg             Material Symbols Rounded (Apache 2.0), generato da tools/icons.mjs
 ├── fonts/                Google Sans Flex (licenza OFL), generato da tools/font.py
 └── img/                  Icona, immagine per i social, screenshot (app/)
