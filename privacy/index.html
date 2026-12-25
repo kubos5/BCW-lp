@@ -189,6 +189,10 @@
                 <dd>L'orario di ogni account abbinato, con i file e le foto allegati (fino a 100 MB in tutto).</dd>
               </div>
               <div>
+                <dt>BCW+ comprata sul web</dt>
+                <dd>Il codice del pagamento e le date, <a href="#acquisti">senza nome, email o dati della carta</a>.</dd>
+              </div>
+              <div>
                 <dt>Tentativi</dt>
                 <dd>Per fermare chi prova a indovinare le password: un contatore degli accessi sbagliati per nome utente e per indirizzo IP, e delle registrazioni per indirizzo IP.</dd>
               </div>
@@ -212,7 +216,16 @@
 
           <section id="acquisti">
             <h2>BCW+ e aggiornamenti</h2>
-            <p>BCW+ si acquista con l'App Store o con Google Play. Il pagamento lo gestiscono Apple o Google: BCW riceve solo la conferma che l'acquisto c'è, per sbloccare le funzioni, mai i dati di pagamento o del tuo account Apple o Google.</p>
+            <p>BCW+ si acquista con l'App Store, con Google Play o, per <a href="https://app.bcw.kubos5.com/">BCW per il web</a>, con Stripe. Il pagamento lo gestiscono loro: BCW non vede e non salva mai i dati della carta.</p>
+            <p><strong>Con l'App Store e Google Play</strong> BCW riceve solo la conferma che l'acquisto c'è, per sbloccare le funzioni, mai i dati del tuo account Apple o Google.</p>
+            <p><strong>Sul web</strong> BCW+ si attiva sul tuo account BCW:</p>
+            <ul>
+              <li><strong>Cosa manda BCW a Stripe.</strong> Solo un codice interno del tuo account BCW, per sapere a chi attivare BCW+. Non manda il nome utente né i dati di Classeviva.</li>
+              <li><strong>Cosa chiede Stripe.</strong> Email, dati di pagamento e di fatturazione li scrivi sulla sua pagina. La vendita passa da Link, il servizio di Stripe che risulta come venditore: Stripe usa questi dati come titolare, per il pagamento, le ricevute, l'IVA e i rimborsi.</li>
+              <li><strong>Cosa vede chi gestisce BCW.</strong> Nel proprio account Stripe, i dati dell'acquisto: email, nome, paese, importo e stato del pagamento, ma non il numero intero della carta. Servono solo per assistenza, rimborsi e obblighi di legge.</li>
+              <li><strong>Cosa resta sul server di BCW.</strong> Il codice del pagamento, le date e gli eventuali rimborsi o contestazioni. Nome, email e importo gli arrivano con l'avviso del pagamento, ma non li salva.</li>
+            </ul>
+            <p>Per ricordare che BCW+ è attiva, il server dà al browser una conferma firmata con lo stesso codice interno e una scadenza. Questi dati servono a darti quello che hai comprato (art. 6, par. 1, lett. b del GDPR) e a rispettare gli obblighi di legge (lett. c).</p>
             <p>Nella versione del Play Store, la libreria di Google per gli acquisti può mandare a Google dati tecnici sul proprio funzionamento. Nelle altre versioni non c'è.</p>
             <p>Le versioni scaricate da GitHub controllano ogni tanto se ne è uscita una nuova, chiedendo a <code>api.github.com</code> l'elenco delle versioni pubblicate. Da lì arrivano anche le note di rilascio. La richiesta non contiene dati tuoi.</p>
           </section>
@@ -248,6 +261,10 @@
                 <dd>App Store e acquisto di BCW+ su iPhone, iPad e Apple Watch; il modello di Apple Intelligence, che lavora sul dispositivo.</dd>
               </div>
               <div>
+                <dt><a href="https://stripe.com/it/privacy">Stripe</a></dt>
+                <dd>Solo se compri BCW+ sul web: gestisce la vendita con Link, il pagamento, le ricevute e i rimborsi. Può trattare i dati anche fuori dall'Unione europea, con le garanzie previste dal GDPR.</dd>
+              </div>
+              <div>
                 <dt><a href="https://policies.google.com/privacy?hl=it">Google</a></dt>
                 <dd>Google Play e acquisto di BCW+ su Android; Gemini Nano, che Android scarica se lo scegli; le ricerche che apri da «Cosa studiare».</dd>
               </div>
@@ -270,8 +287,9 @@
             <h2>Per quanto tempo</h2>
             <ul>
               <li><strong>Sul dispositivo:</strong> credenziali, permesso di SPID o CIE e dati scaricati finché non esci dall'account; l'orario finché non lo cancelli o disinstalli l'app; Gemma 4 e la chiave del servizio online finché non li elimini dalle Impostazioni.</li>
-              <li><strong>Account BCW:</strong> finché non lo elimini. Eliminandolo si cancella subito tutto; scollegando un account Classeviva si cancellano anche il suo orario e i suoi file.</li>
+              <li><strong>Account BCW:</strong> finché non lo elimini. Eliminandolo si cancella subito tutto, tranne ciò che riguarda un acquisto sul web, spiegato qui sotto; scollegando un account Classeviva si cancellano anche il suo orario e i suoi file.</li>
               <li><strong>Risposte del modello:</strong> quelle su giorni passati da più di 30 giorni si tolgono quando ne arriva una nuova. Se spegni la voce in Da sincronizzare non se ne mandano altre, ma quelle già sul server ci restano finché non elimini l'account BCW.</li>
+              <li><strong>BCW+ comprata sul web:</strong> se elimini l'account BCW, sul server restano il codice del pagamento e le date, non più legati all'account, per gestire rimborsi e contestazioni. I dati del pagamento li conserva Stripe, per il tempo previsto dalla sua informativa e dalla legge.</li>
               <li><strong>Sessioni:</strong> scadono dopo 180 giorni senza uso; cambiando password si chiudono quelle degli altri dispositivi.</li>
               <li><strong>File dell'orario:</strong> quelli che l'orario non cita più vengono cancellati al salvataggio successivo.</li>
               <li><strong>Tentativi:</strong> il contatore conta solo gli ultimi 15 minuti (accessi) o l'ultima ora (registrazioni), e quello per nome utente si azzera al primo accesso riuscito. L'ultimo valore resta nel database finché non viene sostituito da un nuovo tentativo.</li>
