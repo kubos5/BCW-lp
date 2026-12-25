@@ -597,6 +597,8 @@ code { padding: .12em .4em; border-radius: 8px; background: rgb(15 13 19 / .55);
 .ask h2 { font-size: clamp(2rem, 6vw, 3rem); }
 .ask .copy > * + * { margin-top: 16px; }
 .ask .copy { max-width: 42rem; }
+.ask .copy a { color: inherit; overflow-wrap: anywhere; }
+.ask .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 767px) { .topic, .ask { grid-template-columns: minmax(0, 1fr); } .topic > header { position: static; } }
 
 .policy { display: grid; grid-template-columns: 240px minmax(0, 44rem); justify-content: center; gap: 48px clamp(40px, 7vw, 96px); padding-top: clamp(72px, 9vw, 120px); }
