@@ -52,6 +52,7 @@
         <button class="chip" type="button" aria-pressed="false" data-filter="accesso"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#key"/></svg>Accesso</button>
         <button class="chip" type="button" aria-pressed="false" data-filter="notifiche"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#bell"/></svg>Notifiche</button>
         <button class="chip" type="button" aria-pressed="false" data-filter="orario"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#timetable"/></svg>Orario e widget</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="funzioni-intelligenti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#sparkles"/></svg>Funzioni intelligenti</button>
         <button class="chip" type="button" aria-pressed="false" data-filter="bcw-plus"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#workspacePremium"/></svg>BCW+</button>
         <button class="chip" type="button" aria-pressed="false" data-filter="account-bcw"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#cloud"/></svg>Account BCW</button>
         <button class="chip" type="button" aria-pressed="false" data-filter="dati"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#grades"/></svg>Voti e dati</button>
@@ -310,6 +311,32 @@
               <summary><span class="q">Come nascondo una verifica dall'orario?</span><span class="chev"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevronDown"/></svg></span></summary>
               <div class="answer">
                 <p>Le verifiche segnate dai docenti compaiono da sole sulla lezione della materia e si possono nascondere. Dal menu dell'orario, <strong>Verifiche nascoste</strong> raccoglie quelle nascoste (con il motivo) e le regole per nasconderle in automatico: per docente, materia, giorno della settimana, periodo o parole nel testo.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="topic" id="funzioni-intelligenti" data-topic>
+          <header>
+            <h2>Funzioni intelligenti</h2>
+            <p>I modelli che aiutano BCW a leggere il registro.</p>
+          </header>
+          <div class="faq">
+            <details id="gemini-nano-s24">
+              <summary><span class="q">Come uso Gemini Nano su un Galaxy S24?</span><span class="chev"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevronDown"/></svg></span></summary>
+              <div class="answer">
+                <p>I Galaxy S24 hanno Gemini Nano, ma Google <a href="https://developers.google.com/ml-kit/genai">non lo apre alle altre app</a>: per questo BCW non lo propone tra i modelli. Puoi però attivare un modello in prova, con l'<a href="https://developers.google.com/ml-kit/genai/aicore-dev-preview">anteprima per sviluppatori di AICore</a> (la parte di Android che fa funzionare Gemini Nano). Serve BCW per Android 4.2 o successiva; nella versione del Play Store le funzioni intelligenti fanno parte di <a href="#bcw-plus">BCW+</a>.</p>
+                <ol>
+                  <li>Aggiorna AICore in <span class="path">Impostazioni › Google › Tutti i servizi › Servizi di sistema › Android AICore</span>.</li>
+                  <li>Attiva le opzioni sviluppatore: in <span class="path">Impostazioni › Info sul telefono › Informazioni software</span> tocca sette volte <strong>Numero build</strong>.</li>
+                  <li>Cerca «AICore» nelle Impostazioni e apri <strong>AICore Settings</strong>, dentro Opzioni sviluppatore.</li>
+                  <li>Accendi <strong>Enable AICore Developer Preview</strong> e accetta le condizioni: tra le app compare AICore.</li>
+                  <li>Apri AICore e, nella scheda <strong>Test</strong>, tocca <strong>Select a model</strong>, scegli <strong>Gemini Nano 4 Fast [Preview]</strong> e scaricalo con il Wi-Fi.</li>
+                  <li>Scrivi lì una domanda qualsiasi: la prima risposta può metterci un minuto. Se non risponde in AICore, non funzionerà nemmeno in BCW.</li>
+                  <li>Chiudi e riapri BCW, vai in <span class="path">Tu › Impostazioni › Funzioni intelligenti</span>, tocca <strong>Aggiungi un modello</strong> (o <strong>Cambia</strong>) e scegli <strong>Gemini Nano</strong>, con scritto «In prova su questo telefono».</li>
+                </ol>
+                <p>Se <strong>AICore Settings</strong> non compare, il telefono non ha l'anteprima: puoi usare Gemma 4, che si scarica da BCW. Con il bootloader sbloccato Gemini Nano non funziona. Per tornare indietro spegni <strong>Enable AICore Developer Preview</strong>.</p>
+                <div class="callout"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#info"/></svg><span>Provato su un Galaxy S24 Ultra: sugli altri S24 il modello in prova potrebbe non esserci. Google avverte che questi modelli possono essere più lenti e meno precisi, occupare spazio e rendere il telefono meno stabile.</span></div>
               </div>
             </details>
           </div>
