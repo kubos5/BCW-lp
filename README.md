@@ -23,6 +23,7 @@
 
 - `index.html`: la pagina di BCW (schermate, «E se prendessi…», lezione in diretta, temi, download, BCW+, dati e codice)
 - `download/index.html`: solo i download (`/download`), dove porta «Scarica ora». Le righe delle piattaforme sono una copia di quelle della pagina principale: se ne cambi una, cambia anche l'altra
+- `account/index.html`: l'account BCW (`/account`), con le funzioni, la sicurezza e in fondo l'eliminazione dell'account (`/account/#elimina`, da indicare anche a Google Play come indirizzo per eliminare l'account). Il collegamento «Scopri di più» dell'app Android porta qui
 - `support/index.html`: il supporto (`/support`), con ricerca, risoluzione dei problemi per argomento, repository e informazioni. Ogni risposta ha un indirizzo: `support/#altstore` apre quella risposta
 - `privacy/index.html`: l'informativa sulla privacy (`/privacy`, da indicare anche come URL della privacy policy su App Store Connect), con l'indice che segue la lettura
 - `refunds/index.html`: acquisti e rimborsi di BCW+ (`/refunds`, da indicare anche a Stripe), con lo stesso layout dell'informativa
@@ -43,6 +44,16 @@ Poi apri http://localhost:8093. Serve un server (non `file://`) perché le icone
 Su GitHub Pages: Impostazioni › Pages › Deploy from a branch › `main`, cartella `/`, con il dominio `bcw.kubos5.com` (file `CNAME`, record DNS CNAME `bcw` → `kubos5.github.io`). Il vecchio indirizzo `kubos5.github.io/BCW-lp` reindirizza lì. Il file `.nojekyll` evita l'elaborazione di Jekyll.
 
 Tutti i percorsi sono relativi, quindi il sito funziona anche in una sottocartella o con un altro dominio. Gli unici indirizzi assoluti sono `og:image` (`https://bcw.kubos5.com/…`) e i link a BCW per il web (`https://app.bcw.kubos5.com/`), in entrambe le pagine: vanno cambiati se cambia il dominio.
+
+## Eliminazione dell'account BCW
+
+In fondo a `/account` si elimina un account BCW senza aprire l'app. La pagina parla direttamente con [BCW-api](https://github.com/kubos5/BCW-api) come fanno le app: accede con nome utente e password (`POST /auth/login`), chiede una conferma ed elimina l'account (`DELETE /me`). Password e sessione restano in memoria solo finché serve, e annullando o lasciando la pagina la sessione si chiude.
+
+L'indirizzo del server sta in due punti di `account/index.html`, da cambiare insieme: la `Content-Security-Policy` in cima (`connect-src`), che impedisce alla pagina di parlare con altri siti, e `data-api` nella sezione Elimina. Se il server limita le origini (`ALLOWED_ORIGINS`), deve accettare anche `https://bcw.kubos5.com`.
+
+Chi non ricorda la password può chiedere l'eliminazione per email. Quelle richieste vanno gestite a mano, entro un mese.
+
+Per provare la sezione non usare il server vero: avvia BCW-api in locale (`npm start`) e metti `http://localhost:8787` nei due punti, senza pubblicarlo.
 
 ## Nuova versione
 
@@ -89,13 +100,14 @@ Material 3 Expressive ridotto all'osso, solo in scuro:
 ## Struttura
 
 ```
-index.html, download/index.html, support/index.html, privacy/index.html, refunds/index.html, 404.html
+index.html, download/index.html, account/index.html, support/index.html, privacy/index.html, refunds/index.html, 404.html
 assets/
 ├── css/site.css          Colori, tipografia, componenti e tutte le pagine
 ├── js/light.js           La luce di sfondo
 ├── js/bar.js             Barra in alto
 ├── js/home.js            Pagina principale
 ├── js/page.js            /download e pagina 404
+├── js/account.js         Compiti sincronizzati ed eliminazione dell'account BCW
 ├── js/platform.js        Pulsante in evidenza per il dispositivo di chi visita
 ├── js/support.js         Ricerca e filtri del supporto
 ├── js/privacy.js         Indice dell'informativa sulla privacy e di Acquisti e rimborsi
